@@ -1,4 +1,4 @@
-enum AppStatus { pending, accepted, rejected }
+enum AppStatus { pending, accepted, rejected, withdrawn, completed }
 
 class ApplicationModel {
   final String id;

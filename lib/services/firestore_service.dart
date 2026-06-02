@@ -78,4 +78,27 @@ class FirestoreService {
   Future<void> updateApplicationStatus(String appId, String status) async {
     await _db.collection('applications').doc(appId).update({'status': status});
   }
+
+  Future<void> withdrawApplication(String appId) async {
+    await _db.collection('applications').doc(appId).update({
+      'status': 'withdrawn',
+    });
+  }
+
+  Future<void> sendMessage({
+    required String senderId,
+    required String receiverId,
+    required String content,
+  }) async {
+    await _db.collection('messages').add({
+      'senderId': senderId,
+      'receiverId': receiverId,
+      'content': content,
+      'timestamp': Timestamp.now(),
+    });
+  }
+
+  Stream<QuerySnapshot> getMessages() {
+    return _db.collection('messages').orderBy('timestamp').snapshots();
+  }
 }

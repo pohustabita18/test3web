@@ -11,6 +11,8 @@ import 'package:test3web/providers/auth_provider.dart';
 import 'package:test3web/providers/campaign_provider.dart';
 import 'package:test3web/providers/application_provider.dart';
 
+import 'services/notification_service.dart';
+
 void main() async {
   // Asigură inițializarea corectă a widget-urilor Flutter înainte de Firebase
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +29,7 @@ void main() async {
       measurementId: "G-P2JLSXWJMG",
     ),
   );
+  await NotificationService.init();
 
   runApp(const MyApp());
 }

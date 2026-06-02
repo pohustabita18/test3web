@@ -20,6 +20,11 @@ class ApplicationProvider with ChangeNotifier {
     });
   }
 
+  Future<void> withdrawApplication(String appId) async {
+    await _firestoreService.withdrawApplication(appId);
+    notifyListeners();
+  }
+
   // Pentru Creatori: trimite o cerere de înscriere la o campanie
   Future<void> apply(ApplicationModel application) async {
     await _firestoreService.applyToCampaign(application);
